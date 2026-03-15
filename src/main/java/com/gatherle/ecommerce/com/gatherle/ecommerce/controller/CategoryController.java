@@ -29,18 +29,8 @@ public class CategoryController {
         return new ResponseEntity<>("Category created successfully", HttpStatus.CREATED);
     }
 
-    @DeleteMapping("/admin/categories/{categoryId}")
-    public ResponseEntity<String> deleteCategoryById(@PathVariable Long categoryId) {
-        try {
-            String message = categoryService.deleteCategory(categoryId);
-            return ResponseEntity.status(HttpStatus.OK).body(message);
-        } catch (ResponseStatusException error) {
-            return new ResponseEntity<>(error.getReason(), error.getStatusCode());
-        }
-    }
-
     @PutMapping("/admin/categories/{categoryId}")
-    public ResponseEntity<String> updateategory(
+    public ResponseEntity<String> updateCategory(
             @RequestBody Category category,
             @PathVariable Long categoryId
     ) {
@@ -49,6 +39,16 @@ public class CategoryController {
             return new ResponseEntity<>("Category with category id: " + categoryId, HttpStatus.OK);
         } catch (ResponseStatusException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    @DeleteMapping("/admin/categories/{categoryId}")
+    public ResponseEntity<String> deleteCategoryById(@PathVariable Long categoryId) {
+        try {
+            String message = categoryService.deleteCategory(categoryId);
+            return ResponseEntity.status(HttpStatus.OK).body(message);
+        } catch (ResponseStatusException error) {
+            return new ResponseEntity<>(error.getReason(), error.getStatusCode());
         }
     }
 }
