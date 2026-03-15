@@ -5,7 +5,6 @@ import com.gatherle.ecommerce.com.gatherle.ecommerce.service.CustomerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -40,7 +39,7 @@ public class CustomerController {
     public ResponseEntity<Customer> updateCustomer(@RequestBody Customer customer, @PathVariable Long customerId) {
         try {
             return ResponseEntity.ok(customerService.updateCustomer(customer, customerId));
-        } catch (ResponseStatusException e) {
+        } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
     }

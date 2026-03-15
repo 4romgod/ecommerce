@@ -37,10 +37,10 @@ public class CustomerServiceImpl implements CustomerService {
     public Customer updateCustomer(Customer customer, Long customerId) {
         return customerRepository.findById(customerId)
                 .map((existingCustomer) -> {
-                    existingCustomer.setEmail(existingCustomer.getEmail());
-                    existingCustomer.setFirstName(existingCustomer.getFirstName());
-                    existingCustomer.setLastName(existingCustomer.getLastName());
-                    existingCustomer.setPhoneNumber(existingCustomer.getPhoneNumber());
+                    existingCustomer.setEmail(customer.getEmail());
+                    existingCustomer.setFirstName(customer.getFirstName());
+                    existingCustomer.setLastName(customer.getLastName());
+                    existingCustomer.setPhoneNumber(customer.getPhoneNumber());
                     return customerRepository.save(existingCustomer);
                 }).orElseThrow(() -> new RuntimeException("Customer Not Found with ID: " + customerId));
     }
