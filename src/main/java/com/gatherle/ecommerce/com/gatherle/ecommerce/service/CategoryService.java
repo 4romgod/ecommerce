@@ -1,12 +1,11 @@
 package com.gatherle.ecommerce.com.gatherle.ecommerce.service;
 
-import com.gatherle.ecommerce.com.gatherle.ecommerce.model.Category;
-
-import java.util.List;
+import com.gatherle.ecommerce.com.gatherle.ecommerce.payload.CategoryDTO;
+import com.gatherle.ecommerce.com.gatherle.ecommerce.payload.CategoryResponse;
 
 public interface CategoryService {
-    List<Category> getAllCategories();
-    void createCategory(Category category);
-    String deleteCategory(Long categoryId);
-    Category updateCategory(Category category, Long categoryId);
+    CategoryDTO createCategory(CategoryDTO categoryDTO);
+    CategoryResponse getAllCategories();
+    CategoryDTO updateCategory(CategoryDTO categoryDTO, Long categoryId);
+    CategoryDTO deleteCategory(Long categoryId);
 }
