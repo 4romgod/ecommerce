@@ -1,5 +1,6 @@
 package com.gatherle.ecommerce.com.gatherle.ecommerce.controller;
 
+import com.gatherle.ecommerce.com.gatherle.ecommerce.config.AppConstants;
 import com.gatherle.ecommerce.com.gatherle.ecommerce.payload.CategoryDTO;
 import com.gatherle.ecommerce.com.gatherle.ecommerce.payload.CategoryResponse;
 import com.gatherle.ecommerce.com.gatherle.ecommerce.service.CategoryService;
@@ -25,10 +26,12 @@ public class CategoryController {
 
     @RequestMapping(value = "/public/categories", method = RequestMethod.GET)
     public ResponseEntity<CategoryResponse> getAllCategories(
-        @RequestParam(name = "pageNumber", defaultValue = "0", required = false) Integer pageNumber,
-        @RequestParam(name = "pageSize", defaultValue = "10", required = false) Integer pageSize
+        @RequestParam(name = "pageNumber", defaultValue = AppConstants.DEFAULT_PAGE_NUMBER, required = false) Integer pageNumber,
+        @RequestParam(name = "pageSize", defaultValue = AppConstants.DEFAULT_PAGE_SIZE, required = false) Integer pageSize,
+        @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_CATEGORIES_BY, required = false) String sortBy,
+        @RequestParam(name = "sortOrder", defaultValue = AppConstants.SORT_DIR, required = false) String sortOrder
     ) {
-        return ResponseEntity.ok(categoryService.getAllCategories(pageNumber, pageSize));
+        return ResponseEntity.ok(categoryService.getAllCategories(pageNumber, pageSize, sortBy, sortOrder));
     }
 
     @PutMapping("/admin/categories/{categoryId}")
