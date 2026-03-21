@@ -24,8 +24,11 @@ public class CategoryController {
     }
 
     @RequestMapping(value = "/public/categories", method = RequestMethod.GET)
-    public ResponseEntity<CategoryResponse> getAllCategories() {
-        return ResponseEntity.ok(categoryService.getAllCategories());
+    public ResponseEntity<CategoryResponse> getAllCategories(
+        @RequestParam(name = "pageNumber", defaultValue = "0", required = false) Integer pageNumber,
+        @RequestParam(name = "pageSize", defaultValue = "10", required = false) Integer pageSize
+    ) {
+        return ResponseEntity.ok(categoryService.getAllCategories(pageNumber, pageSize));
     }
 
     @PutMapping("/admin/categories/{categoryId}")
